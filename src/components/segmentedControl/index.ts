@@ -15,4 +15,10 @@
  */
 
 export { SegmentedControl } from './segmentedControl';
-export type { SegmentedControlProps, SegmentedControlValue, SegmentedControlOption } from './types';
+export type {
+  SegmentedControlProps,
+  SegmentedControlValue,
+  SegmentedControlOption,
+  SegmentedControlTextOption,
+  SegmentedControlIconOption,
+} from './types';

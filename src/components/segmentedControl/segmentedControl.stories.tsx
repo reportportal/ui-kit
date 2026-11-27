@@ -16,7 +16,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react';
 import { SegmentedControl } from './segmentedControl';
-import { PlusIcon } from '@components/icons';
+import { FlatViewIcon, PlusIcon, SubfoldersIcon, TreeViewIcon } from '@components/icons';
 
 const meta: Meta<typeof SegmentedControl> = {
   title: 'Components/SegmentedControl',
@@ -127,5 +127,53 @@ export const EqualWidth: Story = {
           'With fullWidth prop and custom className on options, both buttons have equal width despite different text lengths.',
       },
     },
+  },
+};
+
+export const IconOnlyWithTooltips: Story = {
+  args: {
+    ariaLabel: 'View mode',
+    options: [
+      { value: 'tree', icon: <TreeViewIcon />, tooltip: 'Tree view', selected: true },
+      { value: 'flat', icon: <FlatViewIcon />, tooltip: 'Flat view' },
+      {
+        value: 'subfolders',
+        icon: <SubfoldersIcon />,
+        tooltip: 'All test cases within subfolders',
+      },
+    ],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Icon-only options: omit `label` and pass `icon` and `tooltip`. The tooltip text is shown on hover and is used as the accessible name (`aria-label`) of the option.',
+      },
+    },
+  },
+};
+
+export const IconOnlyWithDisabledOption: Story = {
+  args: {
+    ariaLabel: 'View mode',
+    options: [
+      { value: 'tree', icon: <TreeViewIcon />, tooltip: 'Tree view', selected: true },
+      { value: 'flat', icon: <FlatViewIcon />, tooltip: 'Flat view' },
+      {
+        value: 'subfolders',
+        icon: <SubfoldersIcon />,
+        tooltip: 'All test cases within subfolders',
+        disabled: true,
+      },
+    ],
+  },
+};
+
+export const TextWithTooltips: Story = {
+  args: {
+    options: [
+      { value: 'new', label: 'Save as new', tooltip: 'Create a new filter', selected: true },
+      { value: 'update', label: 'Update existing filter', tooltip: 'Overwrite the current filter' },
+    ],
   },
 };
