@@ -16,6 +16,7 @@
 
 import { ReactElement, useEffect, useState } from 'react';
 import classNames from 'classnames/bind';
+import { Tooltip } from '@components/tooltip';
 import styles from './segmentedControl.module.scss';
 import { SegmentedControlProps, SegmentedControlOption } from './types';
 
@@ -45,30 +46,58 @@ export const SegmentedControl = ({
     }
   };
 
+  const isIconOnly = (option: SegmentedControlOption) => !option.label && Boolean(option.icon);
+  const allIconOnly = options.length > 0 && options.every(isIconOnly);
+
+  const renderButton = (option: SegmentedControlOption) => {
+    const iconOnly = isIconOnly(option);
+
+    return (
+      <button
+        key={option.value}
+        type="button"
+        className={cx('button', option.className, {
+          active: option.selected,
+          disabled: option.disabled,
+          'icon-only': iconOnly,
+        })}
+        onClick={() => handleClick(option)}
+        disabled={option.disabled}
+        aria-pressed={option.selected}
+        aria-label={iconOnly ? option.tooltip : undefined}
+      >
+        {option.icon && <span className={cx('icon')}>{option.icon}</span>}
+        {option.label}
+      </button>
+    );
+  };
+
   return (
     <div
       className={cx('segmented-control', className, {
         'full-width': fullWidth,
+        'icon-only': allIconOnly,
       })}
       role="group"
       aria-label={ariaLabel}
     >
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          className={cx('button', option.className, {
-            active: option.selected,
-            disabled: option.disabled,
-          })}
-          onClick={() => handleClick(option)}
-          disabled={option.disabled}
-          aria-pressed={option.selected}
-        >
-          {option.icon && <span className={cx('icon')}>{option.icon}</span>}
-          {option.label}
-        </button>
-      ))}
+      {options.map((option) =>
+        option.tooltip ? (
+          <Tooltip
+            key={option.value}
+            content={option.tooltip}
+            placement="top"
+            dynamicWidth
+            minWidth={0}
+            wrapperTabIndex={-1}
+            wrapperClassName={cx('tooltip-wrapper')}
+          >
+            {renderButton(option)}
+          </Tooltip>
+        ) : (
+          renderButton(option)
+        ),
+      )}
     </div>
   );
 };
