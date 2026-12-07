@@ -323,6 +323,49 @@ export const SingleSelectWithMenuFooter: Story<string> = {
   },
 };
 
+export const SingleSelectAdaptiveOptionsHeight: Story<string> = {
+  args: {
+    ...TEST_DATA_STRINGS,
+    value: '',
+    minLength: 1,
+    isDropdownMode: false,
+    createWithoutConfirmation: false,
+    adaptiveOptionsHeight: true,
+    menuPortalRoot: document.body,
+    placeholder: 'Enter a value',
+    dropdownMatchInputWidth: true,
+  },
+  render: (args) => {
+    const [state, setState] = useState(args.value || '');
+
+    const onChange: ComponentProps<typeof SingleAutocomplete<string>>['onChange'] = (newState) => {
+      setState(newState as string);
+    };
+
+    return (
+      <div
+        style={{
+          height: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'flex-end',
+          padding: '16px 16px 140px',
+          boxSizing: 'border-box',
+        }}
+      >
+        <p style={{ marginBottom: '16px', maxWidth: '400px' }}>
+          The field sits 100px above the bottom of the viewport. With{' '}
+          <code>adaptiveOptionsHeight</code> the options list shrinks to the free space, and the
+          &quot;New value&quot; row stays visible. Type a few symbols to see the list.
+        </p>
+        <div style={{ width: '400px' }}>
+          <SingleAutocomplete {...args} value={state} onChange={onChange} />
+        </div>
+      </div>
+    );
+  },
+};
+
 export const SingleSelectWithHideByScroll: Story<string> = {
   args: {
     ...TEST_DATA_STRINGS,
