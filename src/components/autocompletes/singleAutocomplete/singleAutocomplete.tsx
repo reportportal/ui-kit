@@ -46,6 +46,8 @@ import styles from './singleAutocomplete.module.scss';
 const cx = classNames.bind(styles);
 
 const DEFAULT_OPTIONS_INDEX = 0;
+const OPTIONS_MAX_HEIGHT = 216;
+const OPTIONS_MIN_HEIGHT = 60;
 
 const flipMiddleware = flip({
   fallbackPlacements: ['bottom-start', 'top-start', 'bottom', 'top'],
@@ -116,6 +118,8 @@ export interface SingleAutocompleteProps<T> {
    * @example menuPortalRoot={document.body}
    */
   menuPortalRoot?: Element;
+  /** Limits options list height to the space between the field and the viewport bottom */
+  adaptiveOptionsHeight?: boolean;
 }
 
 export const SingleAutocomplete = <T,>(componentProps: SingleAutocompleteProps<T>) => {
@@ -151,10 +155,12 @@ export const SingleAutocomplete = <T,>(componentProps: SingleAutocompleteProps<T
     placement: menuPlacement = 'bottom-start',
     newItemButtonText = '',
     menuPortalRoot,
+    adaptiveOptionsHeight = false,
     ...props
   } = componentProps;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [optionsMaxHeight, setOptionsMaxHeight] = useState(OPTIONS_MAX_HEIGHT);
   const closeMenuRef = useRef<(() => void) | null>(null);
   const handleScrollClose = useCallback(() => closeMenuRef.current?.(), []);
 
@@ -162,12 +168,33 @@ export const SingleAutocomplete = <T,>(componentProps: SingleAutocompleteProps<T
   const strategy = menuPortalRoot || useFixedPositioning ? 'fixed' : 'absolute';
   const shouldSkipScrollClose = !isMenuOpen || strategy === 'absolute';
 
+  const adaptiveHeightMiddleware = useMemo(
+    () =>
+      size({
+        rootBoundary: 'viewport',
+        apply({ availableHeight, elements }) {
+          // the list is the only part of the menu that may shrink; the rest (e.g. "New" row) keeps its height
+          const list = elements.floating.firstElementChild?.firstElementChild as
+            | HTMLElement
+            | undefined;
+          const overhead = list ? elements.floating.offsetHeight - list.offsetHeight : 0;
+          const next = Math.min(
+            OPTIONS_MAX_HEIGHT,
+            Math.max(OPTIONS_MIN_HEIGHT, availableHeight - overhead),
+          );
+          setOptionsMaxHeight(next);
+        },
+      }),
+    [],
+  );
+
   const middleware = useMemo(
     () => [
       ...(withMenuFlip ? [flipMiddleware] : []),
       ...(dropdownMatchInputWidth ? [sizeMiddleware] : []),
+      ...(adaptiveOptionsHeight ? [adaptiveHeightMiddleware] : []),
     ],
-    [withMenuFlip, dropdownMatchInputWidth],
+    [withMenuFlip, dropdownMatchInputWidth, adaptiveOptionsHeight, adaptiveHeightMiddleware],
   );
 
   const { refs, floatingStyles } = useFloating({
@@ -285,6 +312,7 @@ export const SingleAutocomplete = <T,>(componentProps: SingleAutocompleteProps<T
             className={menuClassName}
             options={options}
             newItemButtonText={newItemButtonText}
+            optionsMaxHeight={optionsMaxHeight}
             {...props}
           />
         );
@@ -294,7 +322,7 @@ export const SingleAutocomplete = <T,>(componentProps: SingleAutocompleteProps<T
             <div className={cx('input-wrapper')} {...modifiedRootProps}>
               <FieldText
                 {...getInputProps({
-                  placeholder: !disabled ? placeholder : '',
+                  placeholder,
                   maxLength: maxLength || undefined,
                   onFocus: () => {
                     if (isDropdownMode && !isOpen) {

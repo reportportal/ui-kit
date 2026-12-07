@@ -163,7 +163,7 @@ export const MultipleAutocomplete = <T,>(componentsProps: MultipleAutocompletePr
     middleware,
   });
 
-  const placeholderIfEmptyField = value.length === 0 && !disabled ? placeholder : '';
+  const placeholderIfEmptyField = value.length === 0 ? placeholder : '';
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {

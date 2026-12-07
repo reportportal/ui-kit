@@ -50,6 +50,7 @@ export interface AutocompleteOptionsProps<T> {
   newItemButtonText: string;
   menuFooter?: string | ReactNode;
   shouldShowEmptyListMessage?: boolean;
+  optionsMaxHeight?: number;
 }
 
 export const AutocompleteOptions = <T,>(props: AutocompleteOptionsProps<T>) => {
@@ -69,6 +70,7 @@ export const AutocompleteOptions = <T,>(props: AutocompleteOptionsProps<T>) => {
     parseValueToString,
     menuFooter,
     shouldShowEmptyListMessage = true,
+    optionsMaxHeight = 216,
   } = props;
 
   const filterStaticOptions = useCallback(() => {
@@ -165,7 +167,7 @@ export const AutocompleteOptions = <T,>(props: AutocompleteOptionsProps<T>) => {
 
   return (
     <div className={cx({ container: options.length })}>
-      <Scrollbars autoHeight autoHeightMax={216} hideTracksWhenNotNeeded>
+      <Scrollbars autoHeight autoHeightMax={optionsMaxHeight} hideTracksWhenNotNeeded>
         {areAvailableOptionsEmpty
           ? shouldShowEmptyListMessage && renderEmptyList()
           : renderItems(availableOptions)}
