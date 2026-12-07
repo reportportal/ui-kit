@@ -98,13 +98,19 @@
   --rp-ui-text-error-pressed: var(--rp-ui-color-error-pressed);
 
   /* Figma token aliases: new names for base palette colors */
-  --rp-ui-text-tertiary: var(--rp-ui-base-e-300);
+  --rp-ui-text-tertiary: var(--rp-ui-base-grey-700);
   --rp-ui-text-inverse: var(--rp-ui-base-bg-000);
   --rp-ui-border-primary-default: var(--rp-ui-base-e-200);
-  --rp-ui-border-primary-hover: var(--rp-ui-base-e-300);
+  --rp-ui-border-primary-hover: var(--rp-ui-base-grey-700);
   --rp-ui-border-primary-pressed: var(--rp-ui-base-topaz-pressed);
   --rp-ui-border-primary-focused: var(--rp-ui-base-topaz-focused);
-  --rp-ui-icon-primary-hover: var(--rp-ui-base-e-400);
+  --rp-ui-field-border-hover: var(--rp-ui-color-field-hover);
+  --rp-ui-radio-border-default: var(--rp-ui-color-field-border-2);
+  --rp-ui-radio-border-hover: var(--rp-ui-color-field-hover-2);
+  --rp-ui-chbx-border-default: var(--rp-ui-color-field-border-2);
+  --rp-ui-chbx-border-hover: var(--rp-ui-color-field-hover-2);
+  --rp-ui-toggle-bg-off-hover: var(--rp-ui-base-grey-700);
+  --rp-ui-icon-primary-hover: var(--rp-ui-base-topaz-700);
   --rp-ui-icon-primary-pressed: var(--rp-ui-base-topaz-pressed);
   --rp-ui-icon-primary-focused: var(--rp-ui-base-topaz-focused);
   --rp-ui-icon-status-success: var(--rp-ui-base-test-execution-status-passed);
@@ -149,15 +155,18 @@
   --rp-ui-background-defect-type-nd: var(--rp-ui-base-no-defect-bug-group);
   --rp-ui-background-to-run: var(--rp-ui-base-e-300);
   --rp-ui-background-in-progress: var(--rp-ui-base-icon-priority-medium);
-  --rp-ui-text-info: var(--rp-ui-base-e-400);
+  --rp-ui-text-info: var(--rp-ui-text-secondary);
   --rp-ui-text-warning: var(--rp-ui-base-sm-warning);
   --rp-ui-text-system-error: var(--rp-ui-base-sm-error);
   --rp-ui-background-overlay: var(--rp-ui-base-e-400);
   --rp-ui-background-skipped: var(--rp-ui-base-e-200);
-  --rp-ui-background-success: var(--rp-ui-base-test-execution-status-passed);
+  --rp-ui-background-success: var(--rp-ui-base-green-800);
   --rp-ui-background-warning: var(--rp-ui-base-yellow-800);
   --rp-ui-background-error: var(--rp-ui-base-sm-error);
-  --rp-ui-background-info: var(--rp-ui-base-no-defect-bug-group);
+  --rp-ui-background-info: var(--rp-ui-base-grey-800);
+  --rp-ui-chips-connecting-bg-key: var(--rp-ui-base-purple-300);
+  --rp-ui-chips-connecting-bg-operator: var(--rp-ui-base-green-200);
+  --rp-ui-chips-connecting-label-custom-attribute: var(--rp-ui-base-orange-900);
   --rp-ui-icon-userpic-1: var(--rp-ui-base-e-300);
   --rp-ui-icon-userpic-2: var(--rp-ui-base-sky-500);
   --rp-ui-icon-userpic-3: var(--rp-ui-base-purple-600);
