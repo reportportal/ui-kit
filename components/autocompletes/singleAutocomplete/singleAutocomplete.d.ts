@@ -52,5 +52,7 @@ export interface SingleAutocompleteProps<T> {
      * @example menuPortalRoot={document.body}
      */
     menuPortalRoot?: Element;
+    /** Limits options list height to the space between the field and the viewport bottom */
+    adaptiveOptionsHeight?: boolean;
 }
 export declare const SingleAutocomplete: <T>(componentProps: SingleAutocompleteProps<T>) => import("react/jsx-runtime").JSX.Element;

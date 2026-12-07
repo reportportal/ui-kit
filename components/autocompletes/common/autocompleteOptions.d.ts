@@ -17,5 +17,6 @@ export interface AutocompleteOptionsProps<T> {
     newItemButtonText: string;
     menuFooter?: string | ReactNode;
     shouldShowEmptyListMessage?: boolean;
+    optionsMaxHeight?: number;
 }
 export declare const AutocompleteOptions: <T>(props: AutocompleteOptionsProps<T>) => import("react/jsx-runtime").JSX.Element | null;
