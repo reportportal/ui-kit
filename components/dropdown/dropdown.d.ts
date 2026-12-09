@@ -3,8 +3,8 @@ import { Placement } from '@floating-ui/react-dom';
 import { DropdownVariant, RenderDropdownOption, DropdownOptionType, DropdownValue } from './types';
 
 export interface DropdownProps extends Omit<ComponentPropsWithRef<'div'>, 'onChange' | 'onFocus' | 'onBlur' | 'title'> {
-    options: DropdownOptionType[];
-    value: DropdownValue | DropdownValue[];
+    options?: DropdownOptionType[];
+    value?: DropdownValue | DropdownValue[];
     disabled?: boolean;
     error?: string;
     mobileDisabled?: boolean;
@@ -18,7 +18,8 @@ export interface DropdownProps extends Omit<ComponentPropsWithRef<'div'>, 'onCha
     toggleButtonClassName?: string;
     selectListClassName?: string;
     label?: ReactNode;
-    onChange: (value: DropdownValue | DropdownValue[]) => void;
+    isRequired?: boolean;
+    onChange?: (value: DropdownValue | DropdownValue[]) => void;
     onFocus?: () => void;
     onBlur?: () => void;
     renderOption?: RenderDropdownOption;

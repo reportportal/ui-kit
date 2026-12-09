@@ -45,6 +45,8 @@ export interface MultipleAutocompleteProps<T> {
     customNoMatchesMessage?: string;
     useFixedPositioning?: boolean;
     dropdownMatchInputWidth?: boolean;
+    withMenuFlip?: boolean;
+    adaptiveOptionsHeight?: boolean;
     newItemButtonText?: string;
     menuClassName?: string;
     selectedItemSingleLine?: boolean;
