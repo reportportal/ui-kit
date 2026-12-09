@@ -14,7 +14,15 @@
  * limitations under the License.
  */
 
-import { ComponentProps, KeyboardEvent, ReactNode, useEffect, useMemo, useRef } from 'react';
+import {
+  ComponentProps,
+  KeyboardEvent,
+  ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import classNames from 'classnames/bind';
 import { isEmpty } from 'es-toolkit/compat';
 import { ControllerStateAndHelpers } from 'downshift';
@@ -22,7 +30,7 @@ import { ControllerStateAndHelpers } from 'downshift';
 import { ClearIcon, DropdownIcon } from '@/components/icons';
 import { default as FieldText } from '@/components/fieldText';
 import { FieldLabel } from '@/components/fieldLabel';
-import { useFloating, autoUpdate, size } from '@floating-ui/react';
+import { useFloating, autoUpdate, size, flip } from '@floating-ui/react';
 
 import { AutocompleteMenu } from '../common/autocompleteMenu';
 import { SelectedItems } from './selectedItems';
@@ -40,12 +48,21 @@ import styles from './multipleAutocomplete.module.scss';
 
 const cx = classNames.bind(styles);
 
+const OPTIONS_MAX_HEIGHT = 216;
+const OPTIONS_MIN_HEIGHT = 60;
+
 const sizeMiddleware = size({
   apply({ rects, elements }) {
     Object.assign(elements.floating.style, {
       width: `${rects.reference.width}px`,
     });
   },
+});
+
+const flipMiddleware = flip({
+  fallbackPlacements: ['bottom-start', 'top-start', 'bottom', 'top'],
+  boundary: document?.documentElement,
+  rootBoundary: 'viewport',
 });
 
 export interface MultipleAutocompleteProps<T> {
@@ -98,6 +115,8 @@ export interface MultipleAutocompleteProps<T> {
   customNoMatchesMessage?: string;
   useFixedPositioning?: boolean;
   dropdownMatchInputWidth?: boolean;
+  withMenuFlip?: boolean;
+  adaptiveOptionsHeight?: boolean;
   newItemButtonText?: string;
   menuClassName?: string;
   selectedItemSingleLine?: boolean;
@@ -143,6 +162,8 @@ export const MultipleAutocomplete = <T,>(componentsProps: MultipleAutocompletePr
     renderCustomSelectedItem,
     useFixedPositioning,
     dropdownMatchInputWidth = false,
+    withMenuFlip = false,
+    adaptiveOptionsHeight = false,
     newItemButtonText = '',
     menuClassName = '',
     selectedItemSingleLine,
@@ -151,9 +172,34 @@ export const MultipleAutocomplete = <T,>(componentsProps: MultipleAutocompletePr
     ...props
   } = componentsProps;
 
+  const [optionsMaxHeight, setOptionsMaxHeight] = useState(OPTIONS_MAX_HEIGHT);
+
+  const adaptiveHeightMiddleware = useMemo(
+    () =>
+      size({
+        rootBoundary: 'viewport',
+        apply({ availableHeight, elements }) {
+          const list = elements.floating.firstElementChild?.firstElementChild as
+            | HTMLElement
+            | undefined;
+          const overhead = list ? elements.floating.offsetHeight - list.offsetHeight : 0;
+          const next = Math.min(
+            OPTIONS_MAX_HEIGHT,
+            Math.max(OPTIONS_MIN_HEIGHT, availableHeight - overhead),
+          );
+          setOptionsMaxHeight(next);
+        },
+      }),
+    [],
+  );
+
   const middleware = useMemo(
-    () => (dropdownMatchInputWidth ? [sizeMiddleware] : []),
-    [dropdownMatchInputWidth],
+    () => [
+      ...(withMenuFlip ? [flipMiddleware] : []),
+      ...(dropdownMatchInputWidth ? [sizeMiddleware] : []),
+      ...(adaptiveOptionsHeight ? [adaptiveHeightMiddleware] : []),
+    ],
+    [withMenuFlip, dropdownMatchInputWidth, adaptiveOptionsHeight, adaptiveHeightMiddleware],
   );
 
   const { refs, floatingStyles } = useFloating({
@@ -394,6 +440,7 @@ export const MultipleAutocomplete = <T,>(componentsProps: MultipleAutocompletePr
                 newItemButtonText={newItemButtonText}
                 isDropdownMode={isDropdownMode}
                 style={floatingStyles}
+                optionsMaxHeight={optionsMaxHeight}
                 inputValue={downshiftValue.trim()}
                 getItemProps={getOptionProps(getItemProps, highlightedIndex, value)}
                 parseValueToString={parseValueToString}

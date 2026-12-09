@@ -77,7 +77,7 @@ export const Default: Story = {
   render: (args: DropdownProps) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const [selectedValue, setSelectedValue] = useState<DropdownValue>(
-      (args.value as DropdownValue) ?? (args.options[0]?.value as DropdownValue) ?? '',
+      (args.value as DropdownValue) ?? (args.options?.[0]?.value as DropdownValue) ?? '',
     );
 
     return (
@@ -113,7 +113,7 @@ export const MultiSelect: Story = {
           footer={
             <FooterApply
               selected={Array.isArray(selectedValues) ? selectedValues.length : 0}
-              total={args.options.length}
+              total={args.options?.length ?? 0}
               onApply={() => {}}
             />
           }
@@ -160,7 +160,7 @@ export const MultiSelectWithTags: Story = {
           footer={
             <FooterApply
               selected={Array.isArray(selectedValues) ? selectedValues.length : 0}
-              total={args.options.length}
+              total={args.options?.length ?? 0}
               onApply={() => {}}
             />
           }
@@ -340,5 +340,40 @@ return (
         language: 'tsx',
       },
     },
+  },
+};
+
+export const RequiredWithError: Story = {
+  render: (args) => {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const [selectedValue, setSelectedValue] = useState<DropdownValue | DropdownValue[]>(
+      args.value || [],
+    );
+    const hasError = Array.isArray(selectedValue) ? selectedValue.length === 0 : !selectedValue;
+
+    return (
+      <div style={{ width: '300px' }}>
+        <Dropdown
+          {...args}
+          value={selectedValue}
+          onChange={setSelectedValue}
+          error={hasError ? args.error : undefined}
+          touched
+        />
+      </div>
+    );
+  },
+  args: {
+    label: 'Criteria for widget',
+    isRequired: true,
+    multiSelect: true,
+    isOptionAllVisible: true,
+    error: 'Field is required',
+    placeholder: 'Select criteria',
+    options: [
+      { value: 'option-1', label: 'Option 1' },
+      { value: 'option-2', label: 'Option 2' },
+      { value: 'option-3', label: 'Option 3' },
+    ],
   },
 };

@@ -85,6 +85,7 @@ $Z-INDEX-POPUP: 10;
   &.error.touched {
     border-width: 1px;
     border-color: var(--rp-ui-color-error);
+    box-shadow: none;
   }
 
   &:hover:not(:active):not(:focus-visible):not(.opened):not(.error) {
@@ -221,24 +222,39 @@ $Z-INDEX-POPUP: 10;
     background: transparent;
   }
 
-  &:hover:not(:active):not(:focus-visible):not(.opened):not(.error) {
+  &:not(:focus-visible),
+  &:active:not(:focus-visible),
+  &:hover:not(:active):not(:focus-visible):not(.opened):not(.error),
+  &.opened:not(:active):not(:focus-visible):not(.error),
+  &.error.touched:not(:focus-visible) {
     border-color: transparent;
+    box-shadow: none;
   }
 
   &.opened {
-    &:not(:active):not(.error) {
-      border-color: transparent;
-    }
-
     .value {
       color: var(--rp-ui-color-primary-pressed);
     }
   }
 
+  &.error.touched:focus-visible {
+    border-color: var(--rp-ui-color-primary-focused);
+    box-shadow: inset 0 0 0 1px var(--rp-ui-color-primary-focused);
+  }
 }
 
 .divider {
   height: 1px;
   margin: 8px 12px;
   background-color: var(--rp-ui-base-e-100);
+}
+
+.error-text {
+  @include font-scale(s-small);
+
+  display: block;
+  margin-top: 4px;
+  font-family: var(--rp-ui-base-font-family);
+  font-weight: var(--rp-ui-base-fw-regular);
+  color: var(--rp-ui-base-error);
 }
