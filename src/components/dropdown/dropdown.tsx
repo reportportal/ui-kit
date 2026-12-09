@@ -55,9 +55,8 @@ const DEFAULT_FALLBACK_PLACEMENTS: Placement[] = ['bottom-start', 'top-start', '
 
 export interface DropdownProps
   extends Omit<ComponentPropsWithRef<'div'>, 'onChange' | 'onFocus' | 'onBlur' | 'title'> {
-  // TODO: make value and options optional
-  options: DropdownOptionType[];
-  value: DropdownValue | DropdownValue[];
+  options?: DropdownOptionType[];
+  value?: DropdownValue | DropdownValue[];
   disabled?: boolean;
   error?: string;
   mobileDisabled?: boolean;
@@ -71,7 +70,8 @@ export interface DropdownProps
   toggleButtonClassName?: string;
   selectListClassName?: string;
   label?: ReactNode;
-  onChange: (value: DropdownValue | DropdownValue[]) => void;
+  isRequired?: boolean;
+  onChange?: (value: DropdownValue | DropdownValue[]) => void;
   onFocus?: () => void;
   onBlur?: () => void;
   renderOption?: RenderDropdownOption;
@@ -122,7 +122,7 @@ export const Dropdown: FC<DropdownProps> = ({
   options = [],
   disabled = false,
   error,
-  onChange,
+  onChange = () => {},
   onFocus,
   onBlur,
   mobileDisabled,
@@ -132,6 +132,7 @@ export const Dropdown: FC<DropdownProps> = ({
   variant,
   placeholder = '',
   label = '',
+  isRequired = false,
   renderOption,
   transparentBackground = false,
   className,
@@ -902,6 +903,7 @@ export const Dropdown: FC<DropdownProps> = ({
       {label && (
         <FieldLabel
           {...getLabelProps()}
+          isRequired={isRequired}
           onClick={() => !disabled && onDropdownClick()}
           style={{ cursor: disabled ? 'default' : 'pointer' }}
         >
@@ -937,6 +939,11 @@ export const Dropdown: FC<DropdownProps> = ({
           <DropdownIcon />
         </span>
       </div>
+      {error && touched && (
+        <span role="alert" className={cx('error-text')}>
+          {error}
+        </span>
+      )}
       {opened &&
         (() => {
           const referenceWidth = refs.reference.current?.getBoundingClientRect().width;
