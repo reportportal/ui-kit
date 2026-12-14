@@ -127,6 +127,20 @@
   --rp-ui-base-test-execution-status-passed: #3aa76d;
   --rp-ui-base-test-execution-status-skipped: #b8b8b8;
 
+  /* Chart status colors */
+  --rp-ui-base-chart-status-passed: #3aa76d;
+  --rp-ui-base-chart-status-failed: #dc5959;
+  --rp-ui-base-chart-status-skipped: #c1c7d0;
+  --rp-ui-base-chart-status-total: #23a6de;
+  --rp-ui-base-chart-status-interrupted: #fdc63a;
+  --rp-ui-base-chart-status-non-passed: #f45c5c;
+  --rp-ui-base-chart-status-stopped: #a2aab5;
+  --rp-ui-base-chart-status-cancelled: #656d7a;
+  --rp-ui-base-chart-status-in-progress: #00829b;
+  --rp-ui-base-chart-status-info: #23a6de;
+  --rp-ui-base-chart-status-warn: #d78706;
+  --rp-ui-base-chart-status-to-run: #a2aab5;
+
   /* shadows */
   --rp-ui-shadow-rgb: 55, 67, 98;
   --rp-ui-shadow-image-rgb: 213, 219, 227;
