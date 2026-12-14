@@ -1,4 +1,4 @@
-import { FC, ReactNode } from '../../../node_modules/react';
+import { AriaRole, FC, ReactNode } from '../../../node_modules/react';
 import { Placement } from '@floating-ui/react';
 
 interface TooltipProps {
@@ -6,6 +6,8 @@ interface TooltipProps {
     children: ReactNode;
     wrapperClassName?: string;
     wrapperTabIndex?: number;
+    wrapperRole?: AriaRole;
+    wrapperAriaLabel?: string;
     tooltipClassName?: string;
     contentClassName?: string;
     dynamicWidth?: boolean;
