@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { FC, ReactElement, useRef, useState, ReactNode } from 'react';
+import { AriaRole, FC, ReactElement, useId, useRef, useState, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames/bind';
 import {
@@ -39,6 +39,8 @@ interface TooltipProps {
   children: ReactNode;
   wrapperClassName?: string;
   wrapperTabIndex?: number;
+  wrapperRole?: AriaRole;
+  wrapperAriaLabel?: string;
   tooltipClassName?: string;
   contentClassName?: string;
   dynamicWidth?: boolean;
@@ -58,6 +60,8 @@ export const Tooltip: FC<TooltipProps> = ({
   content,
   wrapperClassName,
   wrapperTabIndex = 0,
+  wrapperRole,
+  wrapperAriaLabel,
   tooltipClassName,
   contentClassName,
   dynamicWidth,
@@ -76,6 +80,7 @@ export const Tooltip: FC<TooltipProps> = ({
   const [isOpened, setOpened] = useState(false);
   const arrowRef = useRef(null);
   const timeoutId = useRef<ReturnType<typeof setTimeout>>();
+  const tooltipId = useId();
 
   const { refs, floatingStyles, context } = useFloating({
     open: isOpened,
@@ -117,6 +122,8 @@ export const Tooltip: FC<TooltipProps> = ({
   const getContent = () => (
     <div
       ref={refs.setFloating}
+      id={tooltipId}
+      role="tooltip"
       style={{
         ...floatingStyles,
         ...styleWidth,
@@ -159,6 +166,9 @@ export const Tooltip: FC<TooltipProps> = ({
         }}
         onBlur={handleHideTooltip}
         tabIndex={wrapperTabIndex}
+        role={wrapperRole}
+        aria-label={wrapperAriaLabel}
+        aria-describedby={isOpened ? tooltipId : undefined}
       >
         {children}
       </div>
