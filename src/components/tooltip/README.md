@@ -9,6 +9,8 @@
 - **dynamicWidth**: _string_, optional, default = ''
 - **dataAutomationId**: _string_, optional, default = ''
 - **wrapperClassName**: _string_, optional, default = ''
+- **wrapperRole**: _string_ (ARIA role), optional, default = undefined
+- **wrapperAriaLabel**: _string_, optional, default = undefined - accessible name of the focusable wrapper, e.g. for icon-only triggers; set `wrapperRole` too, since a plain `div` cannot be named
 - **contentClassName**: _string_, optional, default = ''
 - **arrowColor**: _string_, optional, default = 'rgba(34, 34, 34, 0.91)'
 - **minWidth**: _number_, optional, default = '120'
