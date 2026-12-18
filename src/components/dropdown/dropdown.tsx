@@ -23,8 +23,9 @@ import { useSelect } from 'downshift';
 import { Scrollbars } from 'rc-scrollbars';
 import { KeyCodes } from '@common/constants/keyCodes';
 import { BaseIconButton } from '@components/baseIconButton';
-import { ClearIcon, DropdownIcon } from '@components/icons';
+import { ClearIcon, DropdownIcon, SearchIcon } from '@components/icons';
 import { FieldLabel } from '@components/fieldLabel';
+import { FieldText } from '@components/fieldText';
 import { AdaptiveTagList } from '@components/adaptiveTagList';
 import { splitHtmlAttributes } from '@common/utils';
 import { useEllipsisTitle } from '@common/hooks';
@@ -52,6 +53,9 @@ const cx = classNames.bind(styles);
 
 const DEFAULT_PLACEMENT: Placement = 'bottom-start';
 const DEFAULT_FALLBACK_PLACEMENTS: Placement[] = ['bottom-start', 'top-start', 'bottom', 'top'];
+const EMPTY_PINNED_OPTIONS: DropdownOptionType[] = [];
+
+type DownshiftNativeEvent = Event & { preventDownshiftDefault?: boolean };
 
 export interface DropdownProps
   extends Omit<ComponentPropsWithRef<'div'>, 'onChange' | 'onFocus' | 'onBlur' | 'title'> {
@@ -113,6 +117,16 @@ export interface DropdownProps
   isMultiSelectWithTags?: boolean;
   /** Message to display when no options match the search term */
   noMatchesMessage?: string;
+  /**
+   * Options shown above the list, always visible and never filtered by search.
+   * Selecting a pinned option clears all other values; selecting a regular option clears pinned ones.
+   * @example pinnedOptions={[{ value: 'all', label: 'All' }]}
+   */
+  pinnedOptions?: DropdownOptionType[];
+  /** Whether to show a search field inside the menu (ignored with isMultiSelectWithTags) */
+  isMenuSearchVisible?: boolean;
+  /** Placeholder of the menu search field */
+  menuSearchPlaceholder?: string;
 }
 
 // DS link - https://www.figma.com/file/gjYQPbeyf4YsH3wZiVKoaj/%F0%9F%9B%A0-RP-DS-6?type=design&node-id=3424-12207&mode=design&t=dDq6moPaTzQLviS1-0
@@ -156,6 +170,9 @@ export const Dropdown: FC<DropdownProps> = ({
   disabledOptionTooltipPortalRoot,
   isMultiSelectWithTags = false,
   noMatchesMessage = 'No matches found',
+  pinnedOptions = EMPTY_PINNED_OPTIONS,
+  isMenuSearchVisible = false,
+  menuSearchPlaceholder = 'Search',
   ...rest
 }): ReactElement => {
   const { transformed: transformedAttributes, remaining: restProps } = splitHtmlAttributes(rest);
@@ -171,8 +188,15 @@ export const Dropdown: FC<DropdownProps> = ({
   const [eventName, setEventName] = useState<string | null>(null);
   const savedHighlightedIndexRef = useRef<number | null>(null);
   const allFlattenedOptions = useMemo(() => flattenOptions(options), [options]);
+  const hasMenuSearch = isMenuSearchVisible && !isMultiSelectWithTags;
+  const hasSearch = isMultiSelectWithTags || hasMenuSearch;
+  const shouldShowNoMatchesMessage = (hasSearch || isEmpty(pinnedOptions)) && !!noMatchesMessage;
+  const pinnedValues = useMemo(
+    () => new Set<DropdownValue>(pinnedOptions.map(({ value: pinnedValue }) => pinnedValue)),
+    [pinnedOptions],
+  );
   const flattenedOptions = useMemo(() => {
-    if (!isMultiSelectWithTags || !searchTerm.trim()) {
+    if (!hasSearch || !searchTerm.trim()) {
       return allFlattenedOptions;
     }
 
@@ -181,14 +205,14 @@ export const Dropdown: FC<DropdownProps> = ({
     return allFlattenedOptions.filter(({ option }) =>
       option.label.toLowerCase().includes(lowerSearch),
     );
-  }, [allFlattenedOptions, searchTerm, isMultiSelectWithTags]);
+  }, [allFlattenedOptions, searchTerm, hasSearch]);
   const selectableOptions = useMemo(
-    () => flattenedOptions.map(({ option }) => option),
-    [flattenedOptions],
+    () => [...pinnedOptions, ...flattenedOptions.map(({ option }) => option)],
+    [pinnedOptions, flattenedOptions],
   );
   const allSelectableOptions = useMemo(
-    () => allFlattenedOptions.map(({ option }) => option),
-    [allFlattenedOptions],
+    () => [...pinnedOptions, ...allFlattenedOptions.map(({ option }) => option)],
+    [pinnedOptions, allFlattenedOptions],
   );
   const groupOptions = useMemo(() => {
     return flattenedOptions
@@ -237,12 +261,12 @@ export const Dropdown: FC<DropdownProps> = ({
       return Array.isArray(value) && value.length > 0;
     }
     return (
-      selectableOptions.some((option) => option.value === value) ||
+      allSelectableOptions.some((option) => option.value === value) ||
       value === false ||
       value === 0 ||
       Boolean(value)
     );
-  }, [multiSelect, value, selectableOptions]);
+  }, [multiSelect, value, allSelectableOptions]);
   const shouldShowClearButton = clearable && hasSelectedValue && !disabled;
 
   const handleScrollFrame = useCallback((values: { scrollTop: number }) => {
@@ -395,7 +419,14 @@ export const Dropdown: FC<DropdownProps> = ({
       return;
     }
     if (multiSelect) {
-      const currentValue = Array.isArray(value) ? value : [];
+      if (pinnedValues.has(option.value)) {
+        onChange([option.value]);
+        return;
+      }
+
+      const currentValue = (Array.isArray(value) ? value : []).filter(
+        (currentItem) => !pinnedValues.has(currentItem),
+      );
       const newValueSet = new Set<DropdownValue>(currentValue);
 
       if (option.children?.length) {
@@ -423,7 +454,9 @@ export const Dropdown: FC<DropdownProps> = ({
   };
 
   const getSelectedOption = (): DropdownOptionType =>
-    selectableOptions.find(({ value: optionValue }) => optionValue === value) as DropdownOptionType;
+    allSelectableOptions.find(
+      ({ value: optionValue }) => optionValue === value,
+    ) as DropdownOptionType;
 
   const defaultHighlightedIndex = calculateDefaultIndex(selectableOptions, value);
 
@@ -505,22 +538,22 @@ export const Dropdown: FC<DropdownProps> = ({
   }, [multiSelect, opened, value, selectableOptions.length, setHighlightedIndex, notScrollable]);
 
   useEffect(() => {
-    if (opened && isMultiSelectWithTags) {
+    if (opened && hasSearch) {
       requestAnimationFrame(() => {
         searchInputRef.current?.focus();
       });
     }
-  }, [opened, isMultiSelectWithTags]);
+  }, [opened, hasSearch]);
 
   useEffect(() => {
-    if (isMultiSelectWithTags && opened && searchTerm !== prevSearchTermRef.current) {
+    if (hasSearch && opened && searchTerm !== prevSearchTermRef.current) {
       prevSearchTermRef.current = searchTerm;
 
       if (searchTerm) {
-        setHighlightedIndex(0);
+        setHighlightedIndex(pinnedOptions.length);
       }
     }
-  }, [searchTerm, isMultiSelectWithTags, opened]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [searchTerm, hasSearch, opened]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Prevent page scrolling only during initial dropdown opening when rendered in a portal
   // Scroll lock is active for a short period (300ms) to prevent browser auto-scroll behavior
@@ -612,7 +645,7 @@ export const Dropdown: FC<DropdownProps> = ({
       return optionAll.label;
     }
 
-    const displayedValueArray = selectableOptions.reduce<string[]>((labels, option) => {
+    const displayedValueArray = allSelectableOptions.reduce<string[]>((labels, option) => {
       if ((Array.isArray(value) && value.includes(option.value)) || option.value === value) {
         labels.push(option.label);
       }
@@ -640,7 +673,7 @@ export const Dropdown: FC<DropdownProps> = ({
     leafValues,
     selectedValuesSet,
     optionAll.label,
-    selectableOptions,
+    allSelectableOptions,
     placeholder,
   ]);
 
@@ -673,8 +706,27 @@ export const Dropdown: FC<DropdownProps> = ({
     setEventName(EventName.ON_KEY_DOWN);
   };
 
+  const handleMenuSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(event.target.value);
+    setHighlightedIndex(-1);
+  };
+
   const handleKeyDownMenu: KeyboardEventHandler<HTMLDivElement> = (event) => {
     const { keyCode } = event;
+
+    if (hasMenuSearch && event.target === searchInputRef.current) {
+      const isPassThroughKey =
+        keyCode === KeyCodes.ARROW_UP_KEY_CODE ||
+        keyCode === KeyCodes.ARROW_DOWN_KEY_CODE ||
+        keyCode === KeyCodes.ENTER_KEY_CODE ||
+        keyCode === KeyCodes.ESCAPE_KEY_CODE;
+
+      if (!isPassThroughKey) {
+        (event.nativeEvent as DownshiftNativeEvent).preventDownshiftDefault = true;
+        return;
+      }
+    }
+
     if (keyCode === KeyCodes.ENTER_KEY_CODE || keyCode === KeyCodes.SPACE_KEY_CODE) {
       const option = selectableOptions[highlightedIndex];
       if (!option || option.disabled) {
@@ -698,6 +750,40 @@ export const Dropdown: FC<DropdownProps> = ({
 
   const renderOptions = () => (
     <div className={cx('options-container')}>
+      {pinnedOptions.map((option, index) => (
+        <DropdownOption
+          key={option.value}
+          {...getItemProps({
+            item: option,
+            index,
+          })}
+          multiSelect={false}
+          selected={Array.isArray(value) ? value.includes(option.value) : option.value === value}
+          option={option}
+          highlightHovered={highlightedIndex === index && eventName !== EventName.ON_CLICK}
+          render={renderOption}
+          onChange={option.disabled ? null : () => handleChange(option)}
+          onMouseEnter={() => setHighlightedIndex(index)}
+          disabledOptionTooltipPortalRoot={disabledOptionTooltipPortalRoot}
+        />
+      ))}
+      {!isEmpty(pinnedOptions) && !isEmpty(allFlattenedOptions) && (
+        <div className={cx('divider')} />
+      )}
+      {hasMenuSearch && (
+        <div className={cx('search-box')}>
+          <FieldText
+            ref={searchInputRef}
+            defaultWidth={false}
+            startIcon={<SearchIcon />}
+            placeholder={menuSearchPlaceholder}
+            value={searchTerm}
+            onChange={handleMenuSearchChange}
+            clearable
+            onClear={() => setSearchTerm('')}
+          />
+        </div>
+      )}
       {multiSelect && isOptionAllVisible && !isEmpty(flattenedOptions) && (
         <>
           <DropdownOption
@@ -718,41 +804,43 @@ export const Dropdown: FC<DropdownProps> = ({
           <div className={cx('divider')} />{' '}
         </>
       )}
-      {!isEmpty(flattenedOptions) ? (
-        flattenedOptions.map(({ option, depth }, index) => {
-          const optionLeafValues = leafValuesByOption.get(option.value) ?? [option.value];
-          const isMultiChecked =
-            multiSelect && optionLeafValues.every((leafValue) => selectedValuesSet.has(leafValue));
-          const isPartiallyChecked =
-            multiSelect &&
-            option.children?.length &&
-            optionLeafValues.some((leafValue) => selectedValuesSet.has(leafValue)) &&
-            !isMultiChecked;
+      {!isEmpty(flattenedOptions)
+        ? flattenedOptions.map(({ option, depth }, optionIndex) => {
+            const index = pinnedOptions.length + optionIndex;
+            const optionLeafValues = leafValuesByOption.get(option.value) ?? [option.value];
+            const isMultiChecked =
+              multiSelect &&
+              optionLeafValues.every((leafValue) => selectedValuesSet.has(leafValue));
+            const isPartiallyChecked =
+              multiSelect &&
+              option.children?.length &&
+              optionLeafValues.some((leafValue) => selectedValuesSet.has(leafValue)) &&
+              !isMultiChecked;
 
-          return (
-            <DropdownOption
-              key={option.value}
-              {...getItemProps({
-                item: option,
-                index,
-              })}
-              multiSelect={multiSelect}
-              selected={multiSelect ? isMultiChecked : option.value === value}
-              option={option}
-              highlightHovered={highlightedIndex === index && eventName !== EventName.ON_CLICK}
-              render={renderOption}
-              onChange={option.disabled ? null : () => handleChange(option)}
-              onMouseEnter={() => setHighlightedIndex(index)}
-              depth={depth}
-              hasChildren={!!option.children?.length}
-              isPartiallyChecked={isPartiallyChecked}
-              disabledOptionTooltipPortalRoot={disabledOptionTooltipPortalRoot}
-            />
-          );
-        })
-      ) : (
-        <div className={cx('empty-list-message')}>{noMatchesMessage}</div>
-      )}
+            return (
+              <DropdownOption
+                key={option.value}
+                {...getItemProps({
+                  item: option,
+                  index,
+                })}
+                multiSelect={multiSelect}
+                selected={multiSelect ? isMultiChecked : option.value === value}
+                option={option}
+                highlightHovered={highlightedIndex === index && eventName !== EventName.ON_CLICK}
+                render={renderOption}
+                onChange={option.disabled ? null : () => handleChange(option)}
+                onMouseEnter={() => setHighlightedIndex(index)}
+                depth={depth}
+                hasChildren={!!option.children?.length}
+                isPartiallyChecked={isPartiallyChecked}
+                disabledOptionTooltipPortalRoot={disabledOptionTooltipPortalRoot}
+              />
+            );
+          })
+        : shouldShowNoMatchesMessage && (
+            <div className={cx('empty-list-message')}>{noMatchesMessage}</div>
+          )}
       {footer && (
         <>
           <div className={cx('divider')} />
@@ -976,6 +1064,13 @@ export const Dropdown: FC<DropdownProps> = ({
                   onFocus: (event: FocusEvent<HTMLElement>) => {
                     event.preventDefault();
                     searchInputRef.current?.focus();
+                  },
+                }),
+                ...(hasMenuSearch && {
+                  onBlur: (event: FocusEvent<HTMLElement>) => {
+                    if (menuRef.current?.contains(event.relatedTarget)) {
+                      (event.nativeEvent as DownshiftNativeEvent).preventDownshiftDefault = true;
+                    }
                   },
                 }),
               })}

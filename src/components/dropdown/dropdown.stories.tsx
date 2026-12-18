@@ -191,6 +191,42 @@ export const MultiSelectWithTags: Story = {
   },
 };
 
+export const MultiSelectWithPinnedOptionsAndSearch: Story = {
+  render: (args: DropdownProps) => {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const [selectedValues, setSelectedValues] = useState<DropdownValue | DropdownValue[]>(['all']);
+
+    return (
+      <div className="dropdown-default">
+        <Dropdown {...args} value={selectedValues} onChange={setSelectedValues} />
+      </div>
+    );
+  },
+  args: {
+    options: [
+      { value: 'checkout-service', label: 'Checkout Service' },
+      { value: 'payments-api', label: 'Payments API' },
+      { value: 'mobile-banking', label: 'Mobile Banking' },
+      { value: 'customer-portal', label: 'Customer Portal' },
+      { value: 'inventory-sync', label: 'Inventory Sync' },
+      { value: 'analytics-dashboard', label: 'Analytics Dashboard' },
+      { value: 'fraud-detection', label: 'Fraud Detection' },
+      { value: 'search-indexer', label: 'Search Indexer' },
+      { value: 'notification-hub', label: 'Notification Hub' },
+      { value: 'legacy-erp-bridge', label: 'Legacy ERP Bridge' },
+      { value: 'data-warehouse', label: 'Data Warehouse' },
+      { value: 'partner-gateway', label: 'Partner Gateway' },
+      { value: 'hr-onboarding', label: 'HR Onboarding' },
+      { value: 'loyalty-rewards', label: 'Loyalty Rewards' },
+      { value: 'support-chatbot', label: 'Support Chatbot' },
+    ],
+    pinnedOptions: [{ value: 'all', label: 'All' }],
+    multiSelect: true,
+    isMenuSearchVisible: true,
+    placeholder: 'Select projects',
+  },
+};
+
 export const Ghost: Story = {
   args: {
     value: 2,
