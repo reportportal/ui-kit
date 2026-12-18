@@ -1,4 +1,4 @@
-import{j as r}from"./jsx-runtime-2f188e98.js";import{B as X}from"./button-34bf729b.js";import"./index-3553ef47.js";import{S as V,a as Y}from"./search-4043259e.js";import{S as Z}from"./edit-72072f35.js";import{S as $}from"./minus-6db56247.js";import{S as rr}from"./plus-150a0ce8.js";import"./bind-d8141dee.js";const dr={title:"Buttons/Button",component:X,parameters:{layout:"centered"},tags:["autodocs"]},e={args:{variant:"primary",children:"Primary"}},a={args:{variant:"ghost",children:"Ghost"}},n={args:{variant:"danger",children:"Danger"}},s={args:{variant:"text",children:"Text"}},t={args:{variant:"ghost-danger",children:"Ghost Danger"}},o={args:{variant:"text-danger",children:"Text Danger"}},c={args:{variant:"primary",children:"Add Item",icon:r.jsx(rr,{}),iconPlace:"start"}},i={args:{variant:"ghost",children:"Edit",icon:r.jsx(Z,{}),iconPlace:"end"}},d={args:{variant:"danger",children:"Delete",icon:r.jsx(V,{}),iconPlace:"start"}},m={args:{variant:"text",children:"Search",icon:r.jsx(Y,{}),iconPlace:"end"}},g={args:{variant:"ghost-danger",children:"Remove",icon:r.jsx(V,{}),iconPlace:"start"}},p={args:{variant:"text-danger",children:"Remove Item",icon:r.jsx($,{}),iconPlace:"end"}};var h,l,u;e.parameters={...e.parameters,docs:{...(h=e.parameters)==null?void 0:h.docs,source:{originalSource:`{
+import{j as r}from"./jsx-runtime-2f188e98.js";import{B as X}from"./button-34bf729b.js";import"./index-3553ef47.js";import{S as V}from"./delete-a4eaeb0c.js";import{S as Y}from"./edit-72072f35.js";import{S as Z}from"./minus-6db56247.js";import{S as $}from"./plus-150a0ce8.js";import{S as rr}from"./search-887c61cd.js";import"./bind-d8141dee.js";const mr={title:"Buttons/Button",component:X,parameters:{layout:"centered"},tags:["autodocs"]},e={args:{variant:"primary",children:"Primary"}},a={args:{variant:"ghost",children:"Ghost"}},n={args:{variant:"danger",children:"Danger"}},s={args:{variant:"text",children:"Text"}},t={args:{variant:"ghost-danger",children:"Ghost Danger"}},o={args:{variant:"text-danger",children:"Text Danger"}},c={args:{variant:"primary",children:"Add Item",icon:r.jsx($,{}),iconPlace:"start"}},i={args:{variant:"ghost",children:"Edit",icon:r.jsx(Y,{}),iconPlace:"end"}},d={args:{variant:"danger",children:"Delete",icon:r.jsx(V,{}),iconPlace:"start"}},m={args:{variant:"text",children:"Search",icon:r.jsx(rr,{}),iconPlace:"end"}},g={args:{variant:"ghost-danger",children:"Remove",icon:r.jsx(V,{}),iconPlace:"start"}},p={args:{variant:"text-danger",children:"Remove Item",icon:r.jsx(Z,{}),iconPlace:"end"}};var h,l,u;e.parameters={...e.parameters,docs:{...(h=e.parameters)==null?void 0:h.docs,source:{originalSource:`{
   args: {
     variant: 'primary',
     children: 'Primary'
@@ -8,12 +8,12 @@ import{j as r}from"./jsx-runtime-2f188e98.js";import{B as X}from"./button-34bf72
     variant: 'ghost',
     children: 'Ghost'
   }
-} satisfies Story`,...(x=(v=a.parameters)==null?void 0:v.docs)==null?void 0:x.source}}};var D,I,f;n.parameters={...n.parameters,docs:{...(D=n.parameters)==null?void 0:D.docs,source:{originalSource:`{
+} satisfies Story`,...(x=(v=a.parameters)==null?void 0:v.docs)==null?void 0:x.source}}};var D,f,I;n.parameters={...n.parameters,docs:{...(D=n.parameters)==null?void 0:D.docs,source:{originalSource:`{
   args: {
     variant: 'danger',
     children: 'Danger'
   }
-} satisfies Story`,...(f=(I=n.parameters)==null?void 0:I.docs)==null?void 0:f.source}}};var y,P,T;s.parameters={...s.parameters,docs:{...(y=s.parameters)==null?void 0:y.docs,source:{originalSource:`{
+} satisfies Story`,...(I=(f=n.parameters)==null?void 0:f.docs)==null?void 0:I.source}}};var y,P,T;s.parameters={...s.parameters,docs:{...(y=s.parameters)==null?void 0:y.docs,source:{originalSource:`{
   args: {
     variant: 'text',
     children: 'Text'
@@ -70,4 +70,4 @@ import{j as r}from"./jsx-runtime-2f188e98.js";import{B as X}from"./button-34bf72
     icon: <MinusIcon />,
     iconPlace: 'end'
   }
-} satisfies Story`,...(U=(Q=p.parameters)==null?void 0:Q.docs)==null?void 0:U.source}}};const mr=["Primary","Ghost","Danger","Text","GhostDanger","TextDanger","WithLeftIcon","WithRightIcon","DangerWithIcon","TextWithIcon","GhostDangerWithIcon","TextDangerWithIcon"];export{n as Danger,d as DangerWithIcon,a as Ghost,t as GhostDanger,g as GhostDangerWithIcon,e as Primary,s as Text,o as TextDanger,p as TextDangerWithIcon,m as TextWithIcon,c as WithLeftIcon,i as WithRightIcon,mr as __namedExportsOrder,dr as default};
+} satisfies Story`,...(U=(Q=p.parameters)==null?void 0:Q.docs)==null?void 0:U.source}}};const gr=["Primary","Ghost","Danger","Text","GhostDanger","TextDanger","WithLeftIcon","WithRightIcon","DangerWithIcon","TextWithIcon","GhostDangerWithIcon","TextDangerWithIcon"];export{n as Danger,d as DangerWithIcon,a as Ghost,t as GhostDanger,g as GhostDangerWithIcon,e as Primary,s as Text,o as TextDanger,p as TextDangerWithIcon,m as TextWithIcon,c as WithLeftIcon,i as WithRightIcon,gr as __namedExportsOrder,mr as default};

@@ -61,5 +61,15 @@ export interface DropdownProps extends Omit<ComponentPropsWithRef<'div'>, 'onCha
     isMultiSelectWithTags?: boolean;
     /** Message to display when no options match the search term */
     noMatchesMessage?: string;
+    /**
+     * Options shown above the list, always visible and never filtered by search.
+     * Selecting a pinned option clears all other values; selecting a regular option clears pinned ones.
+     * @example pinnedOptions={[{ value: 'all', label: 'All' }]}
+     */
+    pinnedOptions?: DropdownOptionType[];
+    /** Whether to show a search field inside the menu (ignored with isMultiSelectWithTags) */
+    isMenuSearchVisible?: boolean;
+    /** Placeholder of the menu search field */
+    menuSearchPlaceholder?: string;
 }
 export declare const Dropdown: FC<DropdownProps>;
