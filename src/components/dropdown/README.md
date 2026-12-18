@@ -25,6 +25,11 @@ Default width - 240px
 - **isOptionAllVisible**: _bool_, optional, default = false
 - **onSelectAll**: _function_, optional
 - **footer**: _ReactNode_, optional, default = null
+- **pinnedOptions**: _array_, optional, default = []  
+  Options shown above the list, always visible and never filtered by search. Selecting a pinned option in multi-select clears all other values; selecting a regular option clears pinned ones.
+- **isMenuSearchVisible**: _bool_, optional, default = false  
+  Shows a search field inside the menu. Ignored with _isMultiSelectWithTags_, which has its own search in the trigger.
+- **menuSearchPlaceholder**: _string_, optional, default = "Search"
 
 ### Events:
 

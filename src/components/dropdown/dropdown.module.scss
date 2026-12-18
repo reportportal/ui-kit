@@ -249,6 +249,17 @@ $Z-INDEX-POPUP: 10;
   background-color: var(--rp-ui-base-e-100);
 }
 
+.search-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 16px 12px 16px;
+  box-sizing: border-box;
+}
+
 .error-text {
   @include font-scale(s-small);
 
