@@ -4,6 +4,7 @@ import { KeyCodes } from '@common/constants/keyCodes';
 import { useOnClickOutside } from '@common/hooks';
 import { DROPDOWN_PORTAL_MENU_ATTR } from '@components/dropdown';
 import { POPOVER_PORTAL_ATTR } from '@components/popover';
+import { DATE_PICKER_PORTAL_ATTR } from '@components/datePicker/constants';
 import { NOTIFICATION_PORTAL_ATTR } from '@components/modal/constants';
 import { CloseIcon } from '@components/icons';
 import { BaseIconButton } from '@components/baseIconButton';
@@ -60,6 +61,7 @@ export const SidePanel = ({
       ignoreSelectors: [
         `[${DROPDOWN_PORTAL_MENU_ATTR}]`,
         `[${POPOVER_PORTAL_ATTR}]`,
+        `[${DATE_PICKER_PORTAL_ATTR}]`,
         `[${NOTIFICATION_PORTAL_ATTR}]`,
       ],
     }),

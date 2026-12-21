@@ -114,6 +114,12 @@ const meta: Meta<typeof DatePicker> = {
         'Latest selectable calendar day (react-datepicker maxDate). Omitted when unset; null is normalized to undefined.',
       table: { type: { summary: 'Date | null | undefined' } },
     },
+    popperPortalRoot: {
+      control: false,
+      description:
+        'Portal root element for calendar (popper) rendering. Use it when the date picker is inside a container with overflow: hidden or a scroll area (e.g., scrollable Modal, SidePanel) to prevent calendar clipping.',
+      table: { type: { summary: 'Element' } },
+    },
   },
   args: {
     disabled: false,
@@ -443,6 +449,45 @@ export const DynamicHeight: Story = {
       >
         <div>DatePicker with dynamic height calendar:</div>
         <DatePicker fixedHeight={false} value={date} onChange={setDate} />
+        {date && (
+          <div style={{ fontSize: '12px', color: '#666' }}>
+            Selected: {date.toLocaleDateString()}
+          </div>
+        )}
+      </div>
+    );
+  },
+};
+
+export const WithPortal: Story = {
+  render: () => {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const [date, setDate] = useState<Date | null>(null);
+    return (
+      <div
+        style={{
+          padding: '100px 200px 400px 200px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px',
+          maxWidth: 420,
+        }}
+      >
+        <div>
+          DatePicker inside a container with <code>overflow: auto</code>. With{' '}
+          <code>popperPortalRoot</code> the calendar is rendered in <code>document.body</code> and
+          is not clipped by the container.
+        </div>
+        <div
+          style={{
+            height: '120px',
+            overflow: 'auto',
+            padding: '16px',
+            border: '1px dashed #ccc',
+          }}
+        >
+          <DatePicker value={date} onChange={setDate} popperPortalRoot={document.body} />
+        </div>
         {date && (
           <div style={{ fontSize: '12px', color: '#666' }}>
             Selected: {date.toLocaleDateString()}

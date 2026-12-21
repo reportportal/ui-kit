@@ -218,6 +218,12 @@ $POPOVER_Z_INDEX: 10;
 
 .popper {
   z-index: $POPOVER_Z_INDEX;
+
+  // react-datepicker's own stylesheet sets z-index: 1 on this element with the same specificity,
+  // which puts a calendar rendered in popperPortalRoot behind a modal
+  &:global(.react-datepicker-popper) {
+    z-index: $POPOVER_Z_INDEX;
+  }
 }
 
 .input {
