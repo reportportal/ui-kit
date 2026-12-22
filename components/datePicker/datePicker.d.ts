@@ -20,6 +20,13 @@ interface DatePickerBaseProps {
     popperPlacement?: Placement;
     minDate?: Date | null;
     maxDate?: Date | null;
+    /**
+     * Portal root element for calendar (popper) rendering.
+     * When provided, the calendar will be rendered in this element using React Portal.
+     * Useful for preventing clipping in containers with overflow: hidden (e.g., Modal, SidePanel).
+     * @example popperPortalRoot={document.body}
+     */
+    popperPortalRoot?: Element;
 }
 interface DatePickerSingleProps extends DatePickerBaseProps {
     selectsRange?: false;
