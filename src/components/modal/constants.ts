@@ -15,6 +15,7 @@
  */
 
 import { AUTOCOMPLETE_PORTAL_MENU_ATTR } from '@components/autocompletes/constants';
+import { DATE_PICKER_PORTAL_ATTR } from '@components/datePicker/constants';
 import { DROPDOWN_PORTAL_MENU_ATTR } from '@components/dropdown';
 import { POPOVER_PORTAL_ATTR } from '@components/popover';
 
@@ -24,5 +25,6 @@ export const MODAL_CLICK_OUTSIDE_IGNORE_SELECTORS = [
   `[${DROPDOWN_PORTAL_MENU_ATTR}]`,
   `[${AUTOCOMPLETE_PORTAL_MENU_ATTR}]`,
   `[${POPOVER_PORTAL_ATTR}]`,
+  `[${DATE_PICKER_PORTAL_ATTR}]`,
   `[${NOTIFICATION_PORTAL_ATTR}]`,
 ];

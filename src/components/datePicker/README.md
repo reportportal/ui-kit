@@ -22,6 +22,7 @@ Width — 380px. Calendar max height — flexible.
 - **language** : `string`, optional, default `'en'` — register locales via **registerDatePickerLocale**
 - **yearsOptions** : `number[]`, optional
 - **popperPlacement** : Floating UI placement, optional, default `'bottom-start'`
+- **popperPortalRoot** : `Element`, optional — when set, the calendar (popper) is rendered into this element via React Portal (e.g. `document.body`), so it is not clipped by containers with `overflow: hidden` or a scroll area (Modal, SidePanel). Modal and SidePanel do not treat clicks inside the portaled calendar as outside clicks (`DATE_PICKER_PORTAL_ATTR`). By default the calendar is rendered next to the input
 - **onBlur** / **onFocus** : optional callbacks
 
 ### Events

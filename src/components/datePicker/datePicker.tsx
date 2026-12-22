@@ -1,4 +1,5 @@
-import { ReactNode, useRef, ReactElement, forwardRef } from 'react';
+import { ReactNode, useRef, ReactElement, forwardRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { isNil } from 'es-toolkit/compat';
 import { default as ReactDatePicker } from 'react-datepicker/dist/es/index.js';
 import { Placement } from '@floating-ui/react';
@@ -6,6 +7,7 @@ import { ReactDatePickerCustomHeaderProps } from 'react-datepicker';
 import classNames from 'classnames/bind';
 import { FieldText, FieldTextProps } from '@components/fieldText';
 import { DatePickerHeader } from './header/datePickerHeader';
+import { DATE_PICKER_PORTAL_ATTR } from './constants';
 import styles from './datePicker.module.scss';
 
 const cx = classNames.bind(styles);
@@ -37,6 +39,13 @@ interface DatePickerBaseProps {
   popperPlacement?: Placement;
   minDate?: Date | null;
   maxDate?: Date | null;
+  /**
+   * Portal root element for calendar (popper) rendering.
+   * When provided, the calendar will be rendered in this element using React Portal.
+   * Useful for preventing clipping in containers with overflow: hidden (e.g., Modal, SidePanel).
+   * @example popperPortalRoot={document.body}
+   */
+  popperPortalRoot?: Element;
 }
 
 interface DatePickerSingleProps extends DatePickerBaseProps {
@@ -87,7 +96,7 @@ export const DatePicker = (props: DatePickerProps) => {
     dateFormat = DEFAULT_DATE_FORMAT,
     value = null,
   } = props;
-  const { minDate, maxDate } = props;
+  const { minDate, maxDate, popperPortalRoot } = props;
   const pickerMinDate = dateBoundForPicker(minDate);
   const pickerMaxDate = dateBoundForPicker(maxDate);
 
@@ -128,6 +137,17 @@ export const DatePicker = (props: DatePickerProps) => {
     });
   };
 
+  const renderPopperInPortal = useCallback(
+    ({ children }: { children?: ReactNode }) =>
+      children && popperPortalRoot
+        ? createPortal(
+            <div {...{ [DATE_PICKER_PORTAL_ATTR]: '' }}>{children}</div>,
+            popperPortalRoot,
+          )
+        : null,
+    [popperPortalRoot],
+  );
+
   const customInput = <DateInput ref={inputRef} selectsRange={selectsRange} />;
 
   const commonProps = {
@@ -157,6 +177,10 @@ export const DatePicker = (props: DatePickerProps) => {
     dateFormat,
     className: cx('datepicker'),
     popperPlacement,
+    ...(popperPortalRoot && {
+      popperContainer: renderPopperInPortal,
+      popperProps: { strategy: 'fixed' as const },
+    }),
   };
 
   if (selectsRange) {
